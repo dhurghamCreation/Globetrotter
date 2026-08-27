@@ -184,7 +184,7 @@ hover on a delete button. This project is a showcase of Kotlin Multiplatform don
 right — shared logic, per-platform polish, and zero crashes.
 
 **Links**
-- Repository: `https://github.com/dhurghamCreation/Portfolio`
+- Repository: `https://github.com/dhurghamCreation/Globetrotter`
 
 Whether you're an always-in-meetings remote worker or a serial plane-hopper,
 **Globetrotter keeps your world in sync** 
