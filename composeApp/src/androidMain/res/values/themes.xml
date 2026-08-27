@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app is 100% Compose; the Activity just needs a valid launching theme.
+         The framework NoActionBar theme avoids any extra dependency while still
+         honouring the theme name referenced from AndroidManifest.xml. -->
+    <style name="Theme.Material3.DayNight" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

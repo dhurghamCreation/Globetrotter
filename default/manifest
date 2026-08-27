@@ -1,0 +1,11 @@
+abi_version=1.8.0
+builtins_platform=WASM
+compiler_version=2.0.20
+depends=kotlin
+ir_signature_versions=1,2
+jsOutputName=sqldelight-runtime-wasm-js
+metadata_version=1.4.1
+serializedIrFileFingerprints=2leiermqm36kf.eaxh72jvfw2y 1g7yk0gvsiu0f.1wnaiqlu3dp0h 2nh8idpr5e4pp.14zlc35fkoneq 26c43bqj7cxn.1kzt1qebamv9 1w3k2zor77i15.hf5bo0xed03t xirgsla31fnz.1qshle4xp7v6c 24pknxmo7k28c.vplslk51p6pb l8tfhzc3dbs8.31pn7tzx6rfmi em93n6x97ox3.iy2fjqw994ai i3ykcg8b4na5.1bbgmgse2vbia c1lz14o5qr8b.3u2utqvv03unf zugz16n05bp.382c65u8b3xm9 150r4q9iuidzk.q5edfjciimh4 1c0yaf5wnygfw.2p3kd2tzlyzaf 1i5qaf6sprk1g.3lo1qlc3bdpyi fy9z1x8qykkq.1apn5hb1eiee
+serializedKlibFingerprint=m3h0k32qtjld.3egsebqg3aevw
+unique_name=app.cash.sqldelight\:runtime
+wasm_targets=wasm-js

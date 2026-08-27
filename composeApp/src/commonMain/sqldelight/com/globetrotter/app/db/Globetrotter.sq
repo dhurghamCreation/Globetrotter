@@ -1,0 +1,98 @@
+-- Cities the user has pinned to their timezone grid
+CREATE TABLE SavedCity (
+    id TEXT NOT NULL PRIMARY KEY,
+    displayName TEXT NOT NULL,
+    zoneId TEXT NOT NULL,
+    sortOrder INTEGER NOT NULL DEFAULT 0
+);
+
+selectAllCities:
+SELECT * FROM SavedCity ORDER BY sortOrder ASC;
+
+insertCity:
+INSERT OR REPLACE INTO SavedCity(id, displayName, zoneId, sortOrder)
+VALUES (?, ?, ?, ?);
+
+deleteCity:
+DELETE FROM SavedCity WHERE id = ?;
+
+-- Last-known exchange rates, cached so the converter works offline
+CREATE TABLE CachedRate (
+    baseCurrency TEXT NOT NULL,
+    targetCurrency TEXT NOT NULL,
+    rate REAL NOT NULL,
+    fetchedAtEpochMillis INTEGER NOT NULL,
+    PRIMARY KEY (baseCurrency, targetCurrency)
+);
+
+selectRatesForBase:
+SELECT * FROM CachedRate WHERE baseCurrency = ?;
+
+selectRate:
+SELECT * FROM CachedRate WHERE baseCurrency = ? AND targetCurrency = ?;
+
+upsertRate:
+INSERT OR REPLACE INTO CachedRate(baseCurrency, targetCurrency, rate, fetchedAtEpochMillis)
+VALUES (?, ?, ?, ?);
+
+-- Daily exchange-rate observations for the 30-day trend chart, cached offline
+CREATE TABLE CachedRateHistory (
+    baseCurrency TEXT NOT NULL,
+    targetCurrency TEXT NOT NULL,
+    dayEpochMillis INTEGER NOT NULL,
+    rate REAL NOT NULL,
+    fetchedAtEpochMillis INTEGER NOT NULL,
+    PRIMARY KEY (baseCurrency, targetCurrency, dayEpochMillis)
+);
+
+selectHistory:
+SELECT * FROM CachedRateHistory WHERE baseCurrency = ? AND targetCurrency = ?
+ORDER BY dayEpochMillis ASC;
+
+deleteHistory:
+DELETE FROM CachedRateHistory WHERE baseCurrency = ? AND targetCurrency = ?;
+
+insertHistory:
+INSERT OR REPLACE INTO CachedRateHistory(baseCurrency, targetCurrency, dayEpochMillis, rate, fetchedAtEpochMillis)
+VALUES (?, ?, ?, ?, ?);
+
+-- Trip expenses logged in a foreign currency, normalized later to home currency
+CREATE TABLE Expense (
+    id TEXT NOT NULL PRIMARY KEY,
+    label TEXT NOT NULL,
+    amount REAL NOT NULL,
+    currencyCode TEXT NOT NULL,
+    paidBy TEXT NOT NULL,
+    createdAtEpochMillis INTEGER NOT NULL
+);
+
+selectAllExpenses:
+SELECT * FROM Expense ORDER BY createdAtEpochMillis DESC;
+
+insertExpense:
+INSERT INTO Expense(id, label, amount, currencyCode, paidBy, createdAtEpochMillis)
+VALUES (?, ?, ?, ?, ?, ?);
+
+deleteExpense:
+DELETE FROM Expense WHERE id = ?;
+
+-- Reminders that fire when a pinned city's local clock reaches a target hour
+CREATE TABLE Alert (
+    id TEXT NOT NULL PRIMARY KEY,
+    cityId TEXT NOT NULL,
+    cityName TEXT NOT NULL,
+    zoneId TEXT NOT NULL,
+    targetHour INTEGER NOT NULL,
+    repeatDaily INTEGER NOT NULL,
+    createdAtEpochMillis INTEGER NOT NULL
+);
+
+selectAllAlerts:
+SELECT * FROM Alert ORDER BY createdAtEpochMillis ASC;
+
+insertAlert:
+INSERT OR REPLACE INTO Alert(id, cityId, cityName, zoneId, targetHour, repeatDaily, createdAtEpochMillis)
+VALUES (?, ?, ?, ?, ?, ?, ?);
+
+deleteAlert:
+DELETE FROM Alert WHERE id = ?;

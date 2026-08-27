@@ -1,0 +1,10 @@
+-- Migrate schema v1 -> v2: add the daily rate-history cache used by the
+-- 30-day currency trend chart (added in the Currency Hub enhancements).
+CREATE TABLE CachedRateHistory (
+    baseCurrency TEXT NOT NULL,
+    targetCurrency TEXT NOT NULL,
+    dayEpochMillis INTEGER NOT NULL,
+    rate REAL NOT NULL,
+    fetchedAtEpochMillis INTEGER NOT NULL,
+    PRIMARY KEY (baseCurrency, targetCurrency, dayEpochMillis)
+);

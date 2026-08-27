@@ -1,0 +1,10 @@
+-- Migrate schema v3 -> v4: add the Alert table (city-time reminders).
+CREATE TABLE Alert (
+    id TEXT NOT NULL PRIMARY KEY,
+    cityId TEXT NOT NULL,
+    cityName TEXT NOT NULL,
+    zoneId TEXT NOT NULL,
+    targetHour INTEGER NOT NULL,
+    repeatDaily INTEGER NOT NULL,
+    createdAtEpochMillis INTEGER NOT NULL
+);
